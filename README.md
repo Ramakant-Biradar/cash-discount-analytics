@@ -1,6 +1,8 @@
-# Early payment discount analytics
+# Automated cash discount analysis & Power BI reporting
 
-**Accounts payable · Python · Power BI**
+I built a Python workflow that reconciles supplier invoices with payments and generates a two-page Power BI report from a template. It replaces manual invoice matching, discount calculations and repeated dashboard setup.
+
+**100,000 synthetic invoices · 83,782 simulated payments · 25,000 eligible invoices**
 
 Paying on time does not guarantee a discount. In this simulation, **3,795 invoices were paid within the discount window at full price**. A check based on dates alone would have overstated savings by €5.22 million.
 
@@ -22,9 +24,17 @@ The 10,071 invoices paid in full account for €13.83 million in missed discount
 
 [Invoice source](https://huggingface.co/datasets/sinabis-group/sinabis-100k-synthetic-zugferd-xrechnung) · [Simulated payments](train_payments.csv) · [Python analysis](reconcile.py) · [Results CSV](examples/summary.csv)
 
-## What I built
+## What I automated
 
-I generated payment records for a public set of synthetic German invoices and matched the two exports by invoice number. The analysis checks both the date and the amount paid. It separates missed opportunities from invoices where payment evidence is missing.
+| Step | What Python does | What the finance team can do |
+|---|---|---|
+| Match records | Join invoices to payments and check for duplicate or unknown references | Investigate missing evidence separately |
+| Check discounts | Compare the payment date and amount with the supplier’s terms | Distinguish late payments from discounts missed despite paying on time |
+| Build the report | Generate the Power BI model, measures and two report pages from a template | Filter by supplier and month, then trace a total to individual invoices |
+
+The [public Python script](reconcile.py) reproduces the reconciliation. The dashboard generator is separate and is not included in this repository. The downloadable Power BI project contains its output with an embedded data snapshot.
+
+## Results from the simulation
 
 | Outcome | Invoices | Discount value | Finance follow-up |
 |---|---:|---:|---|
