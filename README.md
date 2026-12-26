@@ -2,46 +2,52 @@
 
 **Accounts payable · Python · Power BI**
 
-Which supplier discounts did we earn, which did we miss, and which payments need a second look? This project matches invoices to payment records and turns the results into a review list for finance teams.
+Paying on time does not guarantee a discount. In this simulation, **3,795 invoices were paid within the discount window at full price**. A check based on dates alone would have overstated savings by €5.22 million.
 
-![Illustrative report showing €100 captured, €60 missed and €40 to review](docs/dashboard.svg)
+![Simulated outcomes by invoice count and discount value](docs/outcomes.svg)
 
-[Explore the results](examples/results.csv) · [See the Python logic](analysis.py) · [Build the Power BI report](docs/power-bi.md)
+[Invoice source](https://huggingface.co/datasets/sinabis-group/sinabis-100k-synthetic-zugferd-xrechnung) · [Simulated payments](train_payments.csv) · [Python analysis](reconcile.py) · [Results CSV](examples/summary.csv)
 
-## A decision behind the numbers
+## What I built
 
-Three fictional suppliers offered 2% off for payment within ten days. All invoices were issued on 1 March.
+I generated payment records for a public set of synthetic German invoices and matched the two exports by invoice number. The analysis checks both the date and the amount paid. It separates missed opportunities from invoices where payment evidence is missing.
 
-| Supplier | Invoice | Payment | Outcome |
-|---|---:|---|---|
-| Alder | €5,000 | €4,900 on 9 March | €100 saved |
-| Birch | €3,000 | €3,000 on 14 March | €60 missed |
-| Cedar | €2,000 | No matching payment | €40 to review |
+| Outcome | Invoices | Discount value | Finance follow-up |
+|---|---:|---:|---|
+| Captured | 10,001 | €13,830,230.75 | Reconcile the deduction |
+| Full price after deadline | 6,276 | €8,608,706.22 | Check approval and payment scheduling |
+| Full price within deadline | 3,795 | €5,222,845.97 | Check how payment terms were applied |
+| Missing payment | 4,928 | €6,828,788.98 | Locate evidence before assigning a loss |
+| **Total** | **25,000** | **€34,490,571.92** | |
 
-**Start with Birch.** The payment went out three days after the deadline. Check when the invoice was approved and whether the next payment run fell outside the discount window.
+These amounts describe a simulation. They do not measure actual company savings or establish why a discount was missed.
 
-**Reconcile Cedar separately.** A missing payment record could mean an incomplete export. Counting it as a loss would inflate confirmed missed discounts from €60 to €100.
+## Data and validation
 
-## How it works
+- **100,000 invoices** from [SINABIS Group’s synthetic ZUGFeRD / XRechnung dataset](https://huggingface.co/datasets/sinabis-group/sinabis-100k-synthetic-zugferd-xrechnung), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The download script selects seven fields from the training split. The original invoice files remain on Hugging Face.
+- **83,782 simulated payments** generated separately for this project. The published file adds payment dates and amounts to invoice references from SINABIS. Every payment matched an invoice. Payment dates are distinct from invoice due dates.
+- **25,000 eligible invoices** with positive EUR totals, type 380 and a positive discount rate. The analysis uses the dataset’s 14-day window, rounds each discount to cents and allows a €0.05 payment difference.
+- **25,000 of 25,000 classifications matched** when I compared this implementation with my original analysis export by invoice number. This checks consistency between implementations. The transactions themselves are synthetic.
 
-| Stage | What happens |
-|---|---|
-| 1 · Match | Python joins [invoices](data/invoices.csv) and [payments](data/payments.csv) by invoice ID. Duplicate invoice IDs and unknown payment references stop processing. |
-| 2 · Calculate | Each invoice supplies its own rate and calendar-day window. Discounts round to the nearest cent, with half cents rounded up. |
-| 3 · Classify | An exact discounted payment by the deadline counts as captured. A late full payment counts as missed. All other cases go to review. |
-| 4 · Report | Power BI can filter the output by supplier and date, then show the invoice and reason behind each amount. |
+## Reproduce the results
 
-## Run locally
-
-Requires Python 3.10+ and the standard library. Run from the repository root.
+Use Python 3.10+ in a fresh environment. The first download requires internet access and uses the current Hugging Face training split.
 
 ```bash
-python -m unittest -v
-python analysis.py
+git clone https://github.com/Ramakant-Biradar/cash-discount-analytics.git
+cd cash-discount-analytics
+python -m pip install datasets pandas
+python download_invoices.py
+python reconcile.py train.csv
 ```
 
-Compare the generated `results.csv` with the [expected output](examples/results.csv). The [test suite](test_analysis.py) covers deadline handling, partial and multiple payments, missing records, rounding and invalid references.
+Already have the original training CSV? Skip the download and run the last command with its path. Compare the printed summary with [the reference totals](examples/summary.csv). The script writes one row per eligible invoice to `settlements.csv`.
 
-## Scope
+**Power BI** · Import `settlements.csv`. Use status as the category, invoice count for volume and the sum of discount_eur for value. Filter by supplier and issued date. Keep missing payments separate from confirmed outcomes.
 
-This public example uses synthetic EUR data and one discount tier per invoice. It assumes valid ISO dates, positive invoice amounts and globally unique invoice IDs. Multiple payments require manual review. The graphic is a static illustration. The [Power BI guide](docs/power-bi.md) includes the measures and layout for recreating the report without sharing company data.
+<details>
+<summary>Small offline example and tests</summary>
+
+Run `python analysis.py` for the separate [three-invoice walkthrough](examples/results.csv) and `python -m unittest -v` for its tests. The [Power BI guide](docs/power-bi.md) uses this simplified example with 10-day terms and three categories. Its measures apply only to the walkthrough.
+
+</details>
