@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="282" viewBox="0 0 960 282">
+<rect width="960" height="282" rx="18" fill="#103633"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#faf8ef">
+<text x="40" y="46" font-size="17" letter-spacing="2">EARLY PAYMENT DISCOUNTS</text>
+<text x="920" y="46" text-anchor="end" font-size="16">March 2026  /  Fictional data</text>
+<g transform="translate(40 0)" fill="#86e7bd"><text y="124" font-size="54" font-weight="bold">€100</text><text y="157" font-size="22">Captured</text><rect x="0" y="187" width="438" height="14" rx="5"/></g><g transform="translate(340 0)" fill="#ffb68f"><text y="124" font-size="54" font-weight="bold">€60</text><text y="157" font-size="22">Missed</text><rect x="142" y="187" width="262" height="14" rx="5"/></g><g transform="translate(640 0)" fill="#f3db8a"><text y="124" font-size="54" font-weight="bold">€40</text><text y="157" font-size="22">Needs review</text><rect x="108" y="187" width="172" height="14" rx="5"/></g>
+<text x="40" y="247" font-size="19">€200 available across 3 invoices</text><text x="920" y="247" font-size="19" text-anchor="end">1 payment record missing</text></g></svg>
