@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340">
+<rect width="960" height="340" rx="18" fill="#103633"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#faf8ef">
+<text x="40" y="46" font-size="17" letter-spacing="2">EARLY PAYMENT DISCOUNTS</text>
+<text x="920" y="46" text-anchor="end" font-size="16">SINABIS · Simulated payments</text>
+<text x="40" y="103" font-size="36" font-weight="bold">25,000 eligible invoices</text>
+<text x="920" y="103" text-anchor="end" font-size="24">€34.49M offered</text>
+<g transform="translate(40 151)" font-size="19"><text>Discount captured</text><rect x="260" y="-16" height="18" width="364" rx="4" fill="#86e7bd"/><text x="735" text-anchor="end">10,001</text><text x="880" text-anchor="end">€13.83M</text></g><g transform="translate(40 199)" font-size="19"><text>Paid in full after deadline</text><rect x="260" y="-16" height="18" width="228" rx="4" fill="#ffb68f"/><text x="735" text-anchor="end">6,276</text><text x="880" text-anchor="end">€8.61M</text></g><g transform="translate(40 247)" font-size="19"><text>Paid in full on time</text><rect x="260" y="-16" height="18" width="138" rx="4" fill="#f3db8a"/><text x="735" text-anchor="end">3,795</text><text x="880" text-anchor="end">€5.22M</text></g><g transform="translate(40 295)" font-size="19"><text>Missing payment record</text><rect x="260" y="-16" height="18" width="179" rx="4" fill="#99bacc"/><text x="735" text-anchor="end">4,928</text><text x="880" text-anchor="end">€6.83M</text></g></g></svg>
