@@ -4,7 +4,21 @@
 
 Paying on time does not guarantee a discount. In this simulation, **3,795 invoices were paid within the discount window at full price**. A check based on dates alone would have overstated savings by €5.22 million.
 
-![Simulated outcomes by invoice count and discount value](docs/outcomes.svg)
+## Power BI dashboard
+
+These are static exports from the refreshed report. Select an image to enlarge it.
+
+### Cash discount overview
+
+![Power BI overview of discounts offered, saved, missed and unresolved](PowerBI-1.png)
+
+### Supplier analysis
+
+The 10,071 invoices paid in full account for €13.83 million in missed discounts across 14 suppliers.
+
+![Power BI supplier analysis with invoice details](PowerBI-2.png)
+
+[**Download the interactive Power BI project**](https://github.com/Ramakant-Biradar/cash-discount-analytics/raw/refs/heads/main/PowerBI-Project.zip) · Extract the ZIP, open `CashDiscount.pbip` in Power BI Desktop and choose **Home → Refresh**. The report loads an embedded synthetic snapshot. No local file path changes are needed.
 
 [Invoice source](https://huggingface.co/datasets/sinabis-group/sinabis-100k-synthetic-zugferd-xrechnung) · [Simulated payments](train_payments.csv) · [Python analysis](reconcile.py) · [Results CSV](examples/summary.csv)
 
